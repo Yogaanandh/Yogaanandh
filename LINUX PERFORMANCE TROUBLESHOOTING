@@ -1,0 +1,93 @@
+2. LINUX PERFORMANCE TROUBLESHOOTING
+
+Topic 2.1 – High Load Average
+
+Symptoms:
+
+Server responding slowly.
+Application slowness.
+High load average.
+CPU or disk bottleneck.
+
+Step 1 – Check load average:
+
+uptime
+
+nproc
+
+top
+
+Step 2 – Check memory:
+
+free -h
+
+Step 3 – Check CPU utilization:
+
+mpstat -P ALL 1 5
+sar -u 1 5
+
+Step 4 – Check processes:
+
+top
+
+Step 5 – Check disk I/O:
+
+iostat -xz 1 5
+
+Step 6 – Identify processes performing I/O:
+
+iotop -oPa
+
+Step 7 – Check kernel messages:
+
+dmesg -T | tail -50
+
+Important values:
+
+Parameter
+
+Meaning
+
+Load average
+
+Runnable and uninterruptible tasks==r
+Runnable processes==b
+Processes in uninterruptible sleep==%wa
+CPU I/O wait==%idle
+CPU idle percentage==%util
+
+Device utilization==await
+Average I/O wait time==aqu-sz
+Average queue size==si/so
+
+Swap in / swap out
+
+Production troubleshooting:
+
+Check load average against CPU core count.
+
+Check CPU utilization.
+
+Check memory and swap.
+
+Check disk latency using iostat.
+
+Identify the process using iotop.
+
+Correlate with SAP jobs, backups and batch jobs.
+
+Check AWS EBS performance metrics.
+
+Coordinate with the application team before stopping or rescheduling workloads.
+
+Topic 2.2 – Identify a Process Causing High I/O
+
+iotop -oPa
+
+Identify PID and inspect:
+
+ps -fp <PID>
+
+Check process file descriptors:
+
+ls -l /proc/<PID>/fd/
